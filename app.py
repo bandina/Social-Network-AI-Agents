@@ -8,12 +8,20 @@ import sqlite3
 import urllib.request
 
 from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi.responses import RedirectResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field
 
 from routing import ALIASES, rank
 
 app = FastAPI(title="AI Agent Network")
+
+
+@app.get("/", include_in_schema=False)
+def redirect_to_docs():
+    return RedirectResponse(url="/docs")
+
+
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS agents (
     id INTEGER PRIMARY KEY, company TEXT NOT NULL UNIQUE COLLATE NOCASE,
